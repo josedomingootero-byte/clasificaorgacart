@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de Organizaciones - Cartagena</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .zone-over {
+            background-color: #cbd5e1 !important;
+            border-color: #1e3a8a !important;
+            transform: scale(1.02);
+        }
+        .card-drag {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+        .card-drag:active {
+            cursor: grabbing;
+        }
+        .correct {
+            border: 2px solid #22c55e !important;
+            background-color: #f0fdf4 !important;
+        }
+        .incorrect {
+            border: 2px solid #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        .drop-zone {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Banner de Instrucción -->
+        <div class="bg-blue-900 text-white p-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">Actividad: Organizaciones en Cartagena</h1>
+            <p class="text-blue-100">Arrastra cada organización a su categoría correspondiente según su formalidad y ánimo de lucro.</p>
+        </div>
+
+        <div class="p-6">
+            <!-- Contenedor de Items para Arrastrar -->
+            <div id="drag-origin" class="bg-slate-50 p-4 rounded-lg border-2 border-dashed border-slate-300 min-h-[120px] flex flex-wrap justify-center gap-3 mb-8" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div id="item1" draggable="true" ondragstart="drag(event)" data-answer="formal-sin" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">1. Alcaldía de Cartagena</div>
+                <div id="item2" draggable="true" ondragstart="drag(event)" data-answer="formal-con" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">2. Sociedad Portuaria</div>
+                <div id="item3" draggable="true" ondragstart="drag(event)" data-answer="formal-sin" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">3. Fundación Mamonal</div>
+                <div id="item4" draggable="true" ondragstart="drag(event)" data-answer="informal-con" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">4. Tienda de Barrio (S.F.)</div>
+                <div id="item5" draggable="true" ondragstart="drag(event)" data-answer="informal-sin" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">5. JAC Olaya Herrera</div>
+                <div id="item6" draggable="true" ondragstart="drag(event)" data-answer="formal-con" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">6. Bancolombia S.A.</div>
+                <div id="item7" draggable="true" ondragstart="drag(event)" data-answer="formal-sin" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">7. Cruz Roja Bolívar</div>
+                <div id="item8" draggable="true" ondragstart="drag(event)" data-answer="informal-con" class="card-drag bg-white p-3 rounded-md shadow-md border border-slate-200 text-sm font-medium">8. Vendedor Ambulante</div>
+            </div>
+
+            <!-- Cuadrantes de Destino -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Formal / Con Lucro -->
+                <div id="formal-con" class="drop-zone bg-blue-50 p-4 rounded-lg border-2 border-dashed border-blue-300 min-h-[180px]" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                    <h3 class="text-blue-800 font-bold border-b border-blue-200 pb-2 mb-3 text-center uppercase tracking-wider text-sm">Formal / Con Lucro</h3>
+                    <div class="drop-area flex flex-wrap gap-2 justify-center"></div>
+                </div>
+
+                <!-- Formal / Sin Lucro -->
+                <div id="formal-sin" class="drop-zone bg-emerald-50 p-4 rounded-lg border-2 border-dashed border-emerald-300 min-h-[180px]" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                    <h3 class="text-emerald-800 font-bold border-b border-emerald-200 pb-2 mb-3 text-center uppercase tracking-wider text-sm">Formal / Sin Lucro</h3>
+                    <div class="drop-area flex flex-wrap gap-2 justify-center"></div>
+                </div>
+
+                <!-- Informal / Con Lucro -->
+                <div id="informal-con" class="drop-zone bg-orange-50 p-4 rounded-lg border-2 border-dashed border-orange-300 min-h-[180px]" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                    <h3 class="text-orange-800 font-bold border-b border-orange-200 pb-2 mb-3 text-center uppercase tracking-wider text-sm">Informal / Con Lucro</h3>
+                    <div class="drop-area flex flex-wrap gap-2 justify-center"></div>
+                </div>
+
+                <!-- Informal / Sin Lucro -->
+                <div id="informal-sin" class="drop-zone bg-purple-50 p-4 rounded-lg border-2 border-dashed border-purple-300 min-h-[180px]" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                    <h3 class="text-purple-800 font-bold border-b border-purple-200 pb-2 mb-3 text-center uppercase tracking-wider text-sm">Informal / Sin Lucro</h3>
+                    <div class="drop-area flex flex-wrap gap-2 justify-center"></div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="mt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div id="feedback" class="text-lg font-medium text-slate-700"></div>
+                <div class="space-x-4">
+                    <button onclick="checkAnswers()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition shadow-md active:scale-95">Verificar</button>
+                    <button onclick="resetApp()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-2 rounded-lg font-semibold transition active:scale-95">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.target.classList.add('opacity-50');
+        }
+
+        function dragEnter(ev) {
+            ev.preventDefault();
+            const zone = ev.target.closest('.drop-zone');
+            if (zone) zone.classList.add('zone-over');
+        }
+
+        function dragLeave(ev) {
+            const zone = ev.target.closest('.drop-zone');
+            if (zone) zone.classList.remove('zone-over');
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            draggedElement.classList.remove('opacity-50');
+            
+            const zone = ev.target.closest('.drop-zone') || document.getElementById('drag-origin');
+            const dropArea = zone.querySelector('.drop-area') || zone;
+            
+            // Si se suelta en una zona de destino, quitar clases de feedback previas
+            draggedElement.classList.remove('correct', 'incorrect');
+            
+            dropArea.appendChild(draggedElement);
+            
+            // Limpiar estilos visuales de la zona
+            const allZones = document.querySelectorAll('.drop-zone');
+            allZones.forEach(z => z.classList.remove('zone-over'));
+            
+            updateProgress();
+        }
+
+        function checkAnswers() {
+            const items = document.querySelectorAll('.card-drag');
+            let correctCount = 0;
+            let totalInZones = 0;
+
+            items.forEach(item => {
+                const parentZone = item.closest('.drop-zone');
+                if (parentZone) {
+                    totalInZones++;
+                    const expected = item.getAttribute('data-answer');
+                    if (parentZone.id === expected) {
+                        item.classList.remove('incorrect');
+                        item.classList.add('correct');
+                        correctCount++;
+                    } else {
+                        item.classList.remove('correct');
+                        item.classList.add('incorrect');
+                    }
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            if (totalInZones === 0) {
+                feedback.innerText = "¡Arrastra algunas organizaciones para empezar!";
+                feedback.className = "text-lg font-medium text-amber-600";
+            } else if (correctCount === items.length) {
+                feedback.innerText = "¡Excelente! Has clasificado todo correctamente. 🎉";
+                feedback.className = "text-lg font-medium text-green-600";
+            } else {
+                feedback.innerText = `Tienes ${correctCount} de ${items.length} correctas. ¡Sigue intentando!`;
+                feedback.className = "text-lg font-medium text-blue-600";
+            }
+        }
+
+        function resetApp() {
+            const origin = document.getElementById('drag-origin');
+            const items = document.querySelectorAll('.card-drag');
+            items.forEach(item => {
+                item.classList.remove('correct', 'incorrect');
+                origin.appendChild(item);
+            });
+            document.getElementById('feedback').innerText = "";
+        }
+
+        function updateProgress() {
+            const feedback = document.getElementById('feedback');
+            const inZones = document.querySelectorAll('.drop-zone .card-drag').length;
+            if (inZones > 0 && inZones < 8) {
+                feedback.innerText = `Llevas ${inZones} organizaciones ubicadas...`;
+                feedback.className = "text-lg font-medium text-slate-500";
+            }
+        }
+
+        // Soporte básico para Touch (móviles)
+        document.addEventListener('touchstart', function(e) {
+            if (e.target.classList.contains('card-drag')) {
+                // Lógica simplificada para móviles: al tocar un item y luego una zona, moverlo
+                window.selectedItem = e.target;
+                e.target.style.ring = "4px solid #3b82f6";
+            }
+            
+            const zone = e.target.closest('.drop-zone');
+            if (zone && window.selectedItem) {
+                const dropArea = zone.querySelector('.drop-area');
+                window.selectedItem.classList.remove('correct', 'incorrect');
+                dropArea.appendChild(window.selectedItem);
+                window.selectedItem.style.ring = "none";
+                window.selectedItem = null;
+                updateProgress();
+            }
+        }, false);
+    </script>
+</body>
+</html>
